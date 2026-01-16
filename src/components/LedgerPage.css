@@ -1,0 +1,201 @@
+.ledger-page {
+    background-color: var(--paper-bg);
+
+    /* COMPLEX PAPER BACKGROUND */
+    background-image:
+        var(--paper-texture),
+
+        /* Double Red Margin */
+        linear-gradient(90deg,
+            transparent calc(var(--binding-width) + var(--gutter-width) - 4px),
+            var(--margin-line-color) calc(var(--binding-width) + var(--gutter-width) - 3px),
+            transparent calc(var(--binding-width) + var(--gutter-width) - 2px),
+            transparent calc(var(--binding-width) + var(--gutter-width)),
+            var(--margin-line-color) calc(var(--binding-width) + var(--gutter-width) + 1px),
+            transparent calc(var(--binding-width) + var(--gutter-width) + 2px)),
+
+        /* Horizontal Blue Lines */
+        repeating-linear-gradient(transparent,
+            transparent calc(var(--row-height) - 1px),
+            var(--line-color) calc(var(--row-height) - 1px),
+            var(--line-color) var(--row-height));
+
+    background-attachment: local;
+
+    /* Layout Size - Cover more screen */
+    width: 100%;
+    max-width: 1200px;
+    /* MUCH Wider */
+    min-height: 95vh;
+    margin: 0;
+
+    /* Physical Depth */
+    box-shadow:
+        0 2px 5px rgba(0, 0, 0, 0.2),
+        /* Subtle lift */
+        20px 20px 50px rgba(0, 0, 0, 0.5);
+    /* Deep table shadow */
+
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+
+    /* BINDER STRIP PSEUDO-ELEMENT */
+}
+
+/* The Leather Binder Strip on the Left */
+.ledger-page::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--binding-width);
+    background: #3d2b25;
+    /* Dark leather */
+    background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0%, transparent 20%, rgba(0, 0, 0, 0.2) 100%),
+        url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' opacity='0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+/* Binder Holes/Rings (Decorative) */
+.ledger-page::after {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 60px;
+    bottom: 60px;
+    width: 40px;
+    z-index: 11;
+    /* Repeating Rings */
+    background-image:
+        radial-gradient(circle at 50% 50%, #111 20%, #555 25%, #222 30%, transparent 32%);
+    background-size: 100% 120px;
+    /* Spacing of rings */
+    background-repeat: repeat-y;
+    background-position: center top;
+    pointer-events: none;
+}
+
+.ledger-header {
+    height: calc(var(--row-height) * 3);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 0.5rem;
+    padding-left: var(--binding-width);
+
+    border-bottom: 2px solid var(--margin-line-color);
+    margin-bottom: 0;
+}
+
+.date {
+    font-family: var(--font-main);
+    font-size: 1.6rem;
+    letter-spacing: 0.3rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+    opacity: 0.9;
+}
+
+.ledger-body {
+    width: 100%;
+    padding-left: var(--binding-width);
+    /* Push content past binder */
+}
+
+.ledger-row {
+    height: var(--row-height);
+    display: flex;
+    align-items: center;
+
+    /* Text aligns to the gutter (which is AFTER the binder) */
+    padding-left: calc(var(--gutter-width) + 1.2rem);
+    padding-right: 3rem;
+
+    font-size: 1.4rem;
+    /* Larger font for wider page */
+    color: var(--ink-primary);
+    padding-top: 0.4rem;
+}
+
+.entry-text {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all var(--speed-settle) cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.entry-amount {
+    font-variant-numeric: tabular-nums;
+    min-width: 120px;
+    text-align: right;
+    font-weight: 700;
+    margin-left: 2rem;
+    transition: all var(--speed-settle) cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.amount-positive {
+    color: var(--ink-primary);
+}
+
+.amount-negative {
+    color: var(--ink-red);
+}
+
+.entry-text.fresh {
+    color: var(--ink-fresh);
+    text-shadow: 0 0 5px rgba(0, 68, 204, 0.3);
+    transform: scale(1.002);
+}
+
+.amount-positive.fresh,
+.amount-negative.fresh {
+    color: var(--ink-fresh);
+    text-shadow: 0 0 5px rgba(0, 68, 204, 0.3);
+}
+
+.input-row input {
+    font-family: inherit;
+    font-size: inherit;
+    background: transparent;
+    border: none;
+    width: 100%;
+    color: var(--ink-primary);
+}
+
+.input-row input:focus {
+    outline: none;
+}
+
+.input-row input::placeholder {
+    color: rgba(0, 0, 0, 0.15);
+    font-style: italic;
+    font-size: 1.2rem;
+}
+
+.ledger-footer {
+    margin-top: calc(var(--row-height) * 0.5);
+    height: var(--row-height);
+    padding-left: calc(var(--binding-width) + var(--gutter-width) + 1.2rem);
+    padding-right: 3rem;
+    padding-top: 0.4rem;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid var(--margin-line-color);
+    border-bottom: 3px double var(--margin-line-color);
+
+    font-weight: 700;
+    font-size: 1.4rem;
+    background: rgba(255, 255, 255, 0.15);
+}

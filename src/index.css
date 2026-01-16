@@ -1,0 +1,59 @@
+:root {
+  /* Proportions - Matching a 'Standard' Ledger Book */
+  --paper-bg: #f2f0e6;
+  /* Warmer, more grey-cream canvas */
+  --paper-texture: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' opacity='0.5'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.06'/%3E%3C/svg%3E");
+
+  /* Dimensions - Wide and Breathable */
+  --row-height: 3.2rem;
+  /* Taller lines for handwriting feel */
+  --gutter-width: 6rem;
+  /* Wide margin for dates/indices */
+  --binding-width: 12px;
+  /* Left edge binding simulation */
+
+  /* Lines */
+  --line-color: #b0b8c4;
+  /* Crisp faint blue */
+  --margin-line-color: #d15e5e;
+  /* Distinct red */
+
+  /* Ink - 'Midnight' */
+  --ink-primary: #1e1e24;
+  --ink-secondary: #0a0a0a;
+  --ink-fresh: #0044cc;
+  --ink-red: #cc2222;
+
+  /* Typography - Professional Typewriter */
+  --font-main: 'Courier Prime', monospace;
+
+  /* Dynamics */
+  --speed-settle: 1400ms;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #111;
+  /* Dark surround to make page pop */
+  color: var(--ink-primary);
+  line-height: var(--row-height);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+#root {
+  width: 100%;
+  max-width: 600px;
+  /* Mobile/Book width */
+  height: 100%;
+}
